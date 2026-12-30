@@ -1,0 +1,32 @@
+flowchart LR
+    subgraph PRI["域 1: 电池主电位参考域 (X = 0–88 mm, GND = AGND = PGND = BAT_N)"]
+        SP["单点 Kelvin 汇接中心\nR320 (1 mΩ 四线分流器)\nAGND / PGND / GND 严格星形汇接"]
+        BAL_ISO["4×4S 均衡局部浮地域\n4× NA5743-ALD (1500 Vrms)\n+ 4× UCC21520 (5700 Vrms)"]
+        GUARD_D["Zone D 有源等电位保护环\nOPA2192A → L1/L3/L6 三层 IMD_GUARD\n(电势差 < 5 µV, 漏流 < 10 pA)"]
+    end
+
+    subgraph SLOT["物理爬电铣槽 (X=81.6–83.2 mm)"]
+        CUT["1.60 × 10.50 mm NPTH 穿透槽\n跨越电阻 R501+R502 = 998 kΩ\n80 V 硬短路限流 71.4 µA"]
+    end
+
+    subgraph CHAS["域 2: 机壳安全地域 (CHASSIS_GND)"]
+        MH["四角 M3 金属化安装孔 (H501–H504)\n+ Y2 安规电容 C506 (2.2 nF) || R511 (1 MΩ)"]
+    end
+
+    subgraph MOAT["2.5 kVrms 加强隔离全层无铜沟槽 (X = 88.0–93.0 mm, 宽 5.00 mm ≥ 4.0 mm)"]
+        B1["U601: H0505S-1WR3 (5000 VAC)"]
+        B2["U602 / U603: 2× ISO1042B (5000 Vrms)"]
+        B3["U604: ISOUSB111 (5000 Vrms)"]
+        B4["T601: HM2102NLT (4300 VDC)"]
+    end
+
+    subgraph SEC["隔离副边三大独立安全域 (X = 93–120 mm)"]
+        D_CAN["域 3: CAN-FD 隔离域 (GND_ISO / V5V_ISO)\nJ601 CAN1_EMS + J602/J603 CAN2 菊花链"]
+        D_USB["域 4: USB 独立浮地域 (GND_USB_ISO / VBUS)\nJ604 Type-C (与 GND_ISO ≥ 1.5 mm 隔离)"]
+        D_SPI["域 5: isoSPI 浮地扩展域\nJ605 100 Ω 差分级联 (与 CAN/USB ≥ 1.5 mm)"]
+    end
+
+    PRI --> GUARD_D --> SLOT --> CHAS
+    PRI --> B1 & B2 --> D_CAN
+    PRI --> B3 --> D_USB
+    PRI --> B4 --> D_SPI

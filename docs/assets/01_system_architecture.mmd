@@ -1,0 +1,58 @@
+flowchart LR
+    subgraph BAT["16S 动力/储能电池模组 (36.0–67.2 V, 标称 51.2 V)"]
+        CELLS["16S 电芯串联梯 VC0–VC16\n+ 6路 NTC 测温"]
+        BUSP["主正母线 BAT_P (J501)"]
+        BUSN["主负母线 BAT_N (J503)"]
+    end
+
+    subgraph PWRPATH["功率主回路 (双硬件变体互斥)"]
+        VARA["Variant A: STD_MOSFET_40A\n高边 3P+3P 并联背靠背 BSC027N10NS5\n+ 预充 Q507 & R523 (100Ω 2W)"]
+        VARB["Variant B: CLUSTER_CONTACTOR\n3× TPS1H100A 智能高边接触器驱动\n+ 干接点粘连回读 (≥200 A)"]
+        SHUNT["低边四线 Kelvin 分流器\nR320 (1 mΩ) / 外接 J304 (0.25 mΩ)"]
+    end
+
+    subgraph BAL["4×4S 1:4 双向隔离反激主动均衡"]
+        XFMR["4× Coilcraft NA5743-ALD (1:4)\n原边 100V BSC027N10NS5\n副边 200V IPD320N20N3 + RCD钳位"]
+        DRV["4× UCC21520 隔离驱动 (200 ns 死区)\n4S 组压自供电免辅源 + 0.2Ω 逐周期检流"]
+    end
+
+    subgraph AFE["16S 模拟前端与双冗余检流"]
+        BQ["U301: BQ7695204 (SPI+CRC)\n16S 单体采集 / CHG-DSG 电荷泵 / 路径A 检流"]
+        INA["U302: INA240A1 (G=20 V/V)\n路径B 四线 Kelvin 检流 (1.25V 中点)"]
+    end
+
+    subgraph IMD["主动 ±12V 双极性在线 IMD (Zone D)"]
+        EXC["U106 TPS63700 (-12V 按需使能)\n+ U501 ADG5419 (0.5 Hz ±12V 方波)"]
+        BRIDGE["三支路抗饱和桥 (200k/100k/998k)\n跨越 1.6×10.5mm 物理爬电槽 → CHASSIS_GND"]
+        GUARD["U502 OPA2192A 三层有源 Guard Ring\n+ OPA2192B 平移至 [0.160, 2.177] V"]
+    end
+
+    subgraph MCU["主控与辅助电源树"]
+        PWR["LM5164 (12V) → TPS54302 (5V)\n→ 双路 TPS7A2033 (3.3V DIG/ANA)\n+ REF5025A (2.500V)"]
+        STM["U201: STM32G474VET6 (170 MHz)\n16 MHz HSE / HRTIM1 184ps / COMP1-5"]
+        FLASH["U202: W25Q64JV (64Mb QSPI)\n85 MHz 等长黑匣子 (22.66 ps)"]
+    end
+
+    subgraph ISO["2.5 kVrms 加强隔离多总线域 (X=88–93 mm 无铜带)"]
+        ISOPWR["U601: H0505S-1WR3 (5 kVAC → 5V_ISO)"]
+        CAN["U602/U603: 双路 ISO1042B (5 Mbps CAN-FD)"]
+        USB["U604: ISOUSB111 + USB Type-C (独立地域)"]
+        ISOSPI["U605 LTC6820 + T601 HM2102NLT (4.3 kV 级联)"]
+    end
+
+    CELLS -->|J301 17P| BQ
+    CELLS -->|4×4S 组抽头| XFMR
+    BUSP --> VARA & VARB
+    BUSN --> SHUNT
+    SHUNT -->|Kelvin 差分| BQ & INA
+    BQ -->|SPI1+CRC| STM
+    INA -->|PA1 ADC+COMP1| STM
+    STM -->|HRTIM1 4CH + PD7封波| DRV --> XFMR <--> BUSP
+    DRV -->|BAL_ISENSE 1..4| STM
+    STM -->|PE2/PE3| EXC --> BRIDGE --> GUARD -->|PA0 ADC| STM
+    STM <-->|QSPI_XSIG| FLASH
+    BUSP -->|F101 2A 125VDC| PWR --> STM
+    STM <-->|FDCAN1/2| CAN
+    STM <-->|USB FS| USB
+    STM <-->|SPI3| ISOSPI
+    PWR --> ISOPWR --> CAN

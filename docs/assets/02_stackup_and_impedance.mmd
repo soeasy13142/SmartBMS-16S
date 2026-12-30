@@ -1,0 +1,15 @@
+flowchart TB
+    subgraph STACK["JLCPCB 官方 6 层板压合叠层 JLC06161H-3313 (实算总厚 1.54 mm)"]
+        L1["L1 TopLayer — 1.0 oz (0.035 mm)\n顶层器件面 | 50Ω / 90Ω / 100Ω / 120Ω 受控阻抗微带线 | 高压/均衡功率铜皮"]
+        D1["Prepreg 3313×1 — 0.099 mm (εr = 4.10) — 精密微带耦合参考介质"]
+        L2["L2 MidLayer1 (GND1) — 0.5 oz (0.0152 mm)\n完整主参考地平面：GND / GND_ISO / GND_USB_ISO 三域分割 (5.0 mm 无铜隔离带)"]
+        D2["FR-4 Core 1 — 0.550 mm (εr = 4.60)"]
+        L3["L3 MidLayer2 (SIG_IN) — 0.5 oz (0.0152 mm)\n内层信号：16S 采排梯 / SPI / Kelvin 屏蔽差分 / 中层 IMD_GUARD 保护环"]
+        D3["Prepreg 2116×1 — 0.127 mm (εr = 4.20)"]
+        L4["L4 MidLayer3 (PWR) — 0.5 oz (0.0152 mm)\n分区电源铜皮岛：V12V_AUX / V5V_SYS / V3V3_DIG / V5V_ISO"]
+        D4["FR-4 Core 2 — 0.550 mm (εr = 4.60)"]
+        L5["L5 MidLayer4 (GND2) — 0.5 oz (0.0152 mm)\n第二完整法拉第屏蔽参考地 (与 L2 同域分割 + 63+ 颗低感地缝合孔)"]
+        D5["Prepreg 3313×1 — 0.099 mm (εr = 4.10)"]
+        L6["L6 BottomLayer — 1.0 oz (0.035 mm)\n底层 232 颗器件面 | BAT_P / LOAD_P / BAT_N / PACK_N 背面并联厚铜载流"]
+    end
+    L1 --- D1 --- L2 --- D2 --- L3 --- D3 --- L4 --- D4 --- L5 --- D5 --- L6
