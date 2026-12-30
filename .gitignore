@@ -1,0 +1,40 @@
+# Altium Designer generated / temporary files
+History/
+__Previews/
+Project Logs for */
+Project Outputs for */
+*.PrjPcbStructure
+*.PcbDoc.htm
+*.SchDoc.htm
+*.LOG
+*.log
+*.ERR
+*.err
+*.log.jsonl
+*.DrcRules.json
+*.REP
+*.DRR
+*.LDP
+*.EXTREP
+*.apr
+*.apr_lib
+*.nsx
+*.sdf
+*.sim
+~$*
+*.bak
+*.tmp
+
+# Local preview & temporary caches
+.symbol_cache/
+.preview_*.svg
+.preview_*.png
+*.svg.tmp
+test_projects/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
