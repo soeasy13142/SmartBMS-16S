@@ -1,0 +1,77 @@
+* SmartBMS-16S Sheet 04: 4x4S 1:4 Bidirectional Isolated Flyback Active Balancing Channel
+* Reference: docs/calculations/active_balancing_and_imd.md Section 1
+* Magnetic: Coilcraft NA5743-ALD (1:4, Lp=4.0uH, Ls=64.0uH, K=0.985 -> Llk_pri=0.119uH)
+* Switches: Primary BSC027N10NS5 (100V, 2.7mR), Secondary IPD320N20N3 G (200V, 32mR)
+* Snubber:  Secondary RCD clamp (BAS21 + 10nF 250V + 4.7kR) across secondary winding
+* Sense:    R405=0.20R + 100R/1nF LEB filter -> BAL_ISENSE
+
+.param V_GRP=14.6
+.param V_PACK=51.2
+.param F_SW=150k
+.param T_PER={1/F_SW}
+.param TD_PRI=0.10u
+.param TON_PRI=2.45u
+.param TD_SEC=2.75u
+.param TON_SEC=2.30u
+.param R_SNUB=4.7k
+.param C_SNUB=10n
+.param USE_RCD=1
+
+* --- Power rails (4S subgroup + 16S pack bus with realistic local MLCC decoupling) ---
+V_GRP_SRC  grp_p 0 DC {V_GRP}
+R_GRP_ESR  grp_p grp_bus 15m
+C_GRP_BULK grp_bus 0 44u IC={V_GRP}
+
+V_PACK_SRC pack_p 0 DC {V_PACK}
+R_PACK_ESR pack_p pack_bus 25m
+C_PACK_BLK pack_bus 0 22u IC={V_PACK}
+
+* --- Coilcraft NA5743-ALD 1:4 Coupled Inductor + 0V current probes ---
+V_IS_PRI grp_bus  pri_r  DC 0
+R_DCRP   pri_r    pri_in 12m
+L_PRI    pri_in   pri_d  4.0u
+
+V_IS_SEC pack_bus sec_r  DC 0
+R_DCRS   sec_r    sec_in 180m
+L_SEC    sec_d    sec_in 64.0u
+K_XFMR   L_PRI L_SEC 0.985
+
+* --- Primary MOSFET: Infineon BSC027N10NS5 (100V, 2.7mR, Coss=680pF, body diode) ---
+.model SW_PRI SW(Ron=2.7m Roff=10Meg Vt=5.0 Vh=0.5)
+.model D_BODY_P D(Is=1e-9 Rs=15m N=1.1 Cjo=680p Vj=0.7 BV=100)
+S_QPRI pri_d 0 gate_pri 0 SW_PRI
+D_QPRI 0 pri_d D_BODY_P
+C_OSS_P pri_d 0 680p
+
+* --- Secondary MOSFET: Infineon IPD320N20N3 G (200V, 32mR, Coss=180pF) ---
+* Note: Body diode BV set high (500V) in SPICE to observe true unclamped transient stress vs 200V rating
+.model SW_SEC SW(Ron=32m Roff=10Meg Vt=5.0 Vh=0.5)
+.model D_BODY_S D(Is=5e-10 Rs=40m N=1.15 Cjo=180p Vj=0.8 BV=500)
+S_QSEC sec_d sec_s gate_sec 0 SW_SEC
+D_QSEC sec_s sec_d D_BODY_S
+C_OSS_S sec_d sec_s 180p
+
+* --- Secondary RCD Clamp Network (BAS21 fast recovery + 10nF + 4.7kR to pack_bus) ---
+.model D_BAS21 D(Is=2e-9 Rs=0.8 N=1.3 Cjo=2p TT=25n BV=250)
+D_RCD    sec_d rcd_node D_BAS21
+R_RCD_EN rcd_node rcd_c {USE_RCD > 0.5 ? 0.5 : 100Meg}
+C_RCD    rcd_c pack_bus {C_SNUB} IC=90
+R_RCD    rcd_c pack_bus {R_SNUB}
+
+* --- Small primary RC damping across L_PRI ---
+R_PSNUB grp_bus pri_snub 47
+C_PSNUB pri_snub pri_d 470p
+
+* --- Secondary cycle-by-cycle current sense (R405 = 0.20R) + LEB (100R / 1nF) ---
+R405  sec_s 0          0.20
+R_LEB sec_s bal_isense 100
+C_LEB bal_isense 0     1n
+
+* --- UCC21520 150kHz gate drive pulses (200ns dead-time) ---
+V_GPRI gate_pri 0 PULSE(0 12 {TD_PRI} 25n 25n {TON_PRI} {T_PER})
+V_GSEC gate_sec 0 PULSE(0 12 {TD_SEC} 25n 25n {TON_SEC} {T_PER})
+
+* --- Transient simulation: 90 switching cycles (~600 us) to reach RCD steady state ---
+.tran 10n 600u 540u 10n uic
+.save v(pri_d) v(sec_d) v(rcd_c) v(bal_isense) v(sec_s) i(V_IS_PRI) i(V_IS_SEC) i(V_GRP_SRC) i(V_PACK_SRC) v(gate_pri) v(gate_sec)
+.end

@@ -1,0 +1,54 @@
+* SmartBMS-16S Sheet 05: Active +/-12V Bipolar Pulse-Injection Online IMD Bridge
+* Reference: docs/calculations/active_balancing_and_imd.md Section 2
+* Topology: ADG5419 (+/-12V, 0.5Hz) -> R504(200k) / R503(100k) / R501+R502(998k)
+*           -> OPA2192A Guard Follower -> R506(100k)/R507(49.9k->2.5V)/R508(30.1k)
+*           -> OPA2192B Buffer -> 1k/100nF LPF -> IMD_ADC_IN (STM32G474 PA0, 0..2.5V)
+
+.param V_BAT_DC=51.2
+.param V_RIPPLE=0.0
+.param F_RIPPLE=5.0
+.param R_ISOP=500k
+.param R_ISON=10G
+.param C_YTOT=100n
+
+* --- Battery pack bus (reference: AGND = BAT_N = node 0) ---
+V_BAT_SRC bat_p 0 SIN({V_BAT_DC} {V_RIPPLE} {F_RIPPLE} 0 0)
+
+* --- Pack-to-Chassis insulation resistance & distributed Y-capacitance ---
+R_ISO_P bat_p chassis_gnd {R_ISOP}
+R_ISO_N chassis_gnd 0 {R_ISON}
+C_Y_P   bat_p chassis_gnd {C_YTOT/2}
+C_Y_N   chassis_gnd 0     {C_YTOT/2}
+
+* --- Active +/-12V 0.5Hz bipolar excitation (T=2.0s, half-period=1.0s) + ADG5419 13.5R ---
+V_EXC_IDEAL exc_raw 0 PULSE(-12.0 12.0 0.05 100u 100u 1.0 2.0)
+R_ADG5419   exc_raw imd_exc_out 13.5
+
+* --- Three-branch anti-saturation star bridge at node imd_sense ---
+R504 imd_exc_out imd_sense 200k
+R503 imd_sense   0         100k
+R501 imd_sense   imd_mid   499k
+R502 imd_mid     chassis_gnd 499k
+
+* --- OPA2192A Guard Ring unity-gain buffer (+/-12V rails, 5pA Ib, 10T Rin per SBOS620E) ---
+I_BIAS_U502A imd_sense 0 DC 5p
+R_IN_U502A   imd_sense 0 10T
+E_U502A_LIM  imd_guard_raw 0 VALUE = { min(11.8, max(-11.8, V(imd_sense))) }
+R_OUT_U502A  imd_guard_raw imd_guard 0.01
+C_GUARD_PAR  imd_guard 0 100p
+
+* --- Precision level-shift & attenuation network (VREF_2V5 = 2.500V) ---
+V_REF2V5 vref_2v5 0 DC 2.500
+R506 imd_guard  shift_node 100k
+R507 vref_2v5   shift_node 49.9k
+R508 shift_node 0          30.1k
+
+* --- OPA2192B buffer + 1k/100nF anti-aliasing LPF (fc=1.59kHz) ---
+E_U502B_LIM u502b_out 0 VALUE = { min(11.8, max(-11.8, V(shift_node))) }
+R_AA  u502b_out  imd_adc_in 1k
+C_AA  imd_adc_in 0          100n
+
+* --- Transient simulation: 3 full cycles (6.0 s) ---
+.tran 2m 6.0 0 2m
+.save v(imd_exc_out) v(chassis_gnd) v(imd_sense) v(imd_guard) v(imd_adc_in) v(bat_p)
+.end

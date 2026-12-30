@@ -1,0 +1,395 @@
+Component,STD_MOSFET_40A,CLUSTER_CONTACTOR
+C101,Fitted,Fitted
+C102,Fitted,Fitted
+C103,Fitted,Fitted
+C104,Fitted,Fitted
+C105,Fitted,Fitted
+C106,Fitted,Fitted
+C107,Fitted,Fitted
+C108,Fitted,Fitted
+C109,Fitted,Fitted
+C110,Fitted,Fitted
+C111,Fitted,Fitted
+C112,Fitted,Fitted
+C113,Fitted,Fitted
+C114,Fitted,Fitted
+C115,Fitted,Fitted
+C116,Fitted,Fitted
+C117,Fitted,Fitted
+C118,Fitted,Fitted
+C119,Fitted,Fitted
+C120,Fitted,Fitted
+C121,Fitted,Fitted
+C122,Fitted,Fitted
+C123,Fitted,Fitted
+C124,Fitted,Fitted
+C125,Fitted,Fitted
+C126,Fitted,Fitted
+C127,Fitted,Fitted
+C128,Fitted,Fitted
+C129,Fitted,Fitted
+C201,Fitted,Fitted
+C202,Fitted,Fitted
+C203,Fitted,Fitted
+C204,Fitted,Fitted
+C205,Fitted,Fitted
+C206,Fitted,Fitted
+C207,Fitted,Fitted
+C208,Fitted,Fitted
+C209,Fitted,Fitted
+C210,Fitted,Fitted
+C211,Fitted,Fitted
+C212,Fitted,Fitted
+C213,Fitted,Fitted
+C214,Fitted,Fitted
+C215,Fitted,Fitted
+C216,Fitted,Fitted
+C301,Fitted,Fitted
+C302,Fitted,Fitted
+C303,Fitted,Fitted
+C304,Fitted,Fitted
+C305,Fitted,Fitted
+C306,Fitted,Fitted
+C307,Fitted,Fitted
+C308,Fitted,Fitted
+C309,Fitted,Fitted
+C310,Fitted,Fitted
+C311,Fitted,Fitted
+C312,Fitted,Fitted
+C313,Fitted,Fitted
+C314,Fitted,Fitted
+C315,Fitted,Fitted
+C316,Fitted,Fitted
+C317,Fitted,Fitted
+C318,Fitted,Fitted
+C319,Fitted,Fitted
+C320,Fitted,Fitted
+C321,Fitted,Fitted
+C322,Fitted,Fitted
+C323,Fitted,Fitted
+C324,Fitted,Fitted
+C325,Fitted,Fitted
+C326,Fitted,Fitted
+C327,Fitted,Fitted
+C328,Fitted,Fitted
+C329,Fitted,Fitted
+C330,Fitted,Fitted
+C331,Fitted,Fitted
+C332,Fitted,Fitted
+C333,Fitted,Fitted
+C334,Fitted,Fitted
+C335,Fitted,Fitted
+C336,Fitted,Fitted
+C401,Fitted,Fitted
+C402,Fitted,Fitted
+C403,Fitted,Fitted
+C404,Fitted,Fitted
+C405,Fitted,Fitted
+C406,Fitted,Fitted
+C407,Fitted,Fitted
+C408,Fitted,Fitted
+C421,Fitted,Fitted
+C422,Fitted,Fitted
+C423,Fitted,Fitted
+C424,Fitted,Fitted
+C425,Fitted,Fitted
+C426,Fitted,Fitted
+C427,Fitted,Fitted
+C428,Fitted,Fitted
+C441,Fitted,Fitted
+C442,Fitted,Fitted
+C443,Fitted,Fitted
+C444,Fitted,Fitted
+C445,Fitted,Fitted
+C446,Fitted,Fitted
+C447,Fitted,Fitted
+C448,Fitted,Fitted
+C461,Fitted,Fitted
+C462,Fitted,Fitted
+C463,Fitted,Fitted
+C464,Fitted,Fitted
+C465,Fitted,Fitted
+C466,Fitted,Fitted
+C467,Fitted,Fitted
+C468,Fitted,Fitted
+C501,Fitted,Fitted
+C502,Fitted,Fitted
+C503,Fitted,Fitted
+C504,Fitted,Fitted
+C505,Fitted,Fitted
+C506,Fitted,Fitted
+C507,Not Fitted,Fitted
+C508,Not Fitted,Fitted
+C509,Not Fitted,Fitted
+C510,Not Fitted,Fitted
+C511,Not Fitted,Fitted
+C512,Not Fitted,Fitted
+C513,Fitted,Not Fitted
+C514,Fitted,Not Fitted
+C601,Fitted,Fitted
+C602,Fitted,Fitted
+C603,Fitted,Fitted
+C604,Fitted,Fitted
+C605,Fitted,Fitted
+C606,Fitted,Fitted
+C607,Fitted,Fitted
+C608,Fitted,Fitted
+C609,Fitted,Fitted
+C610,Fitted,Fitted
+C611,Fitted,Fitted
+C612,Fitted,Fitted
+C613,Fitted,Fitted
+C614,Fitted,Fitted
+C615,Fitted,Fitted
+D101,Fitted,Fitted
+D102,Fitted,Fitted
+D103,Fitted,Fitted
+D201,Fitted,Fitted
+D202,Fitted,Fitted
+D203,Fitted,Fitted
+D204,Fitted,Fitted
+D301,Fitted,Fitted
+D302,Fitted,Fitted
+D401,Fitted,Fitted
+D402,Fitted,Fitted
+D421,Fitted,Fitted
+D422,Fitted,Fitted
+D441,Fitted,Fitted
+D442,Fitted,Fitted
+D461,Fitted,Fitted
+D462,Fitted,Fitted
+D501,Fitted,Fitted
+D503,Fitted,Not Fitted
+D504,Fitted,Not Fitted
+D505,Fitted,Not Fitted
+D506,Fitted,Not Fitted
+D507,Not Fitted,Fitted
+D508,Not Fitted,Fitted
+D509,Not Fitted,Fitted
+D510,Not Fitted,Fitted
+D601,Fitted,Fitted
+D602,Fitted,Fitted
+D603,Fitted,Fitted
+D604,Fitted,Fitted
+F101,Fitted,Fitted
+F501,Not Fitted,Fitted
+FB201,Fitted,Fitted
+FB601,Fitted,Fitted
+H501,Fitted,Fitted
+H502,Fitted,Fitted
+H503,Fitted,Fitted
+H504,Fitted,Fitted
+J201,Fitted,Fitted
+J301,Fitted,Fitted
+J302,Fitted,Fitted
+J303,Fitted,Fitted
+J304,Not Fitted,Fitted
+J501,Fitted,Fitted
+J502,Fitted,Not Fitted
+J503,Fitted,Fitted
+J504,Fitted,Not Fitted
+J505,Not Fitted,Fitted
+J506,Not Fitted,Fitted
+J507,Not Fitted,Fitted
+J601,Fitted,Fitted
+J602,Fitted,Fitted
+J603,Fitted,Fitted
+J604,Fitted,Fitted
+J605,Fitted,Fitted
+L101,Fitted,Fitted
+L102,Fitted,Fitted
+L103,Fitted,Fitted
+L601,Fitted,Fitted
+L602,Fitted,Fitted
+Q301,Fitted,Fitted
+Q401,Fitted,Fitted
+Q402,Fitted,Fitted
+Q421,Fitted,Fitted
+Q422,Fitted,Fitted
+Q441,Fitted,Fitted
+Q442,Fitted,Fitted
+Q461,Fitted,Fitted
+Q462,Fitted,Fitted
+Q501,Fitted,Not Fitted
+Q502,Fitted,Not Fitted
+Q503,Fitted,Not Fitted
+Q504,Fitted,Not Fitted
+Q505,Fitted,Not Fitted
+Q506,Fitted,Not Fitted
+Q507,Fitted,Not Fitted
+R101,Fitted,Fitted
+R102,Fitted,Fitted
+R103,Fitted,Fitted
+R104,Fitted,Fitted
+R105,Fitted,Fitted
+R106,Fitted,Fitted
+R107,Fitted,Fitted
+R108,Fitted,Fitted
+R109,Fitted,Fitted
+R110,Fitted,Fitted
+R111,Fitted,Fitted
+R112,Fitted,Fitted
+R113,Fitted,Fitted
+R114,Fitted,Fitted
+R115,Fitted,Fitted
+R116,Fitted,Fitted
+R117,Fitted,Fitted
+R118,Fitted,Fitted
+R119,Fitted,Fitted
+R201,Fitted,Fitted
+R202,Fitted,Fitted
+R203,Fitted,Fitted
+R204,Fitted,Fitted
+R205,Fitted,Fitted
+R206,Fitted,Fitted
+R207,Fitted,Fitted
+R208,Fitted,Fitted
+R209,Fitted,Fitted
+R210,Fitted,Fitted
+R211,Fitted,Fitted
+R212,Fitted,Fitted
+R213,Fitted,Fitted
+R214,Fitted,Fitted
+R215,Fitted,Fitted
+R216,Fitted,Fitted
+R217,Fitted,Fitted
+R218,Fitted,Fitted
+R219,Fitted,Fitted
+R220,Fitted,Fitted
+R301,Fitted,Fitted
+R302,Fitted,Fitted
+R303,Fitted,Fitted
+R304,Fitted,Fitted
+R305,Fitted,Fitted
+R306,Fitted,Fitted
+R307,Fitted,Fitted
+R308,Fitted,Fitted
+R309,Fitted,Fitted
+R310,Fitted,Fitted
+R311,Fitted,Fitted
+R312,Fitted,Fitted
+R313,Fitted,Fitted
+R314,Fitted,Fitted
+R315,Fitted,Fitted
+R316,Fitted,Fitted
+R317,Fitted,Fitted
+R318,Fitted,Fitted
+R319,Fitted,Fitted
+R320,Fitted,Not Fitted
+R321,Fitted,Fitted
+R322,Fitted,Fitted
+R323,Fitted,Fitted
+R324,Fitted,Fitted
+R325,Fitted,Fitted
+R326,Fitted,Fitted
+R327,Fitted,Fitted
+R328,Fitted,Fitted
+R329,Fitted,Fitted
+R330,Fitted,Fitted
+R331,Fitted,Fitted
+R332,Fitted,Fitted
+R333,Not Fitted,Not Fitted
+R334,Not Fitted,Not Fitted
+R401,Fitted,Fitted
+R402,Fitted,Fitted
+R403,Fitted,Fitted
+R404,Fitted,Fitted
+R405,Fitted,Fitted
+R406,Fitted,Fitted
+R407,Fitted,Fitted
+R421,Fitted,Fitted
+R422,Fitted,Fitted
+R423,Fitted,Fitted
+R424,Fitted,Fitted
+R425,Fitted,Fitted
+R426,Fitted,Fitted
+R427,Fitted,Fitted
+R441,Fitted,Fitted
+R442,Fitted,Fitted
+R443,Fitted,Fitted
+R444,Fitted,Fitted
+R445,Fitted,Fitted
+R446,Fitted,Fitted
+R447,Fitted,Fitted
+R461,Fitted,Fitted
+R462,Fitted,Fitted
+R463,Fitted,Fitted
+R464,Fitted,Fitted
+R465,Fitted,Fitted
+R466,Fitted,Fitted
+R467,Fitted,Fitted
+R501,Fitted,Fitted
+R502,Fitted,Fitted
+R503,Fitted,Fitted
+R504,Fitted,Fitted
+R506,Fitted,Fitted
+R507,Fitted,Fitted
+R508,Fitted,Fitted
+R510,Fitted,Fitted
+R511,Fitted,Fitted
+R512,Fitted,Not Fitted
+R513,Fitted,Not Fitted
+R514,Fitted,Not Fitted
+R515,Fitted,Not Fitted
+R516,Fitted,Not Fitted
+R517,Fitted,Not Fitted
+R518,Fitted,Not Fitted
+R519,Fitted,Not Fitted
+R520,Fitted,Not Fitted
+R521,Fitted,Not Fitted
+R522,Fitted,Not Fitted
+R523,Fitted,Not Fitted
+R524,Not Fitted,Fitted
+R525,Not Fitted,Fitted
+R526,Not Fitted,Fitted
+R527,Not Fitted,Fitted
+R528,Not Fitted,Fitted
+R529,Not Fitted,Fitted
+R530,Not Fitted,Fitted
+R531,Not Fitted,Fitted
+R532,Not Fitted,Fitted
+R533,Not Fitted,Fitted
+R535,Not Fitted,Fitted
+R536,Not Fitted,Fitted
+R601,Fitted,Fitted
+R602,Fitted,Fitted
+R603,Fitted,Fitted
+R604,Fitted,Fitted
+R605,Fitted,Fitted
+R606,Fitted,Fitted
+R607,Fitted,Fitted
+R608,Fitted,Fitted
+R609,Fitted,Fitted
+R610,Fitted,Fitted
+SW201,Fitted,Fitted
+T401,Fitted,Fitted
+T421,Fitted,Fitted
+T441,Fitted,Fitted
+T461,Fitted,Fitted
+T601,Fitted,Fitted
+U101,Fitted,Fitted
+U102,Fitted,Fitted
+U103,Fitted,Fitted
+U104,Fitted,Fitted
+U105,Fitted,Fitted
+U106,Fitted,Fitted
+U201,Fitted,Fitted
+U202,Fitted,Fitted
+U301,Fitted,Fitted
+U302,Fitted,Fitted
+U401,Fitted,Fitted
+U421,Fitted,Fitted
+U441,Fitted,Fitted
+U461,Fitted,Fitted
+U501,Fitted,Fitted
+U502,Fitted,Fitted
+U503,Not Fitted,Fitted
+U504,Not Fitted,Fitted
+U505,Not Fitted,Fitted
+U601,Fitted,Fitted
+U602,Fitted,Fitted
+U603,Fitted,Fitted
+U604,Fitted,Fitted
+U605,Fitted,Fitted
+Y201,Fitted,Fitted
+Y202,Fitted,Fitted

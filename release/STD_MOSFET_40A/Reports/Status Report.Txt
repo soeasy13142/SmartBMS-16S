@@ -1,0 +1,10 @@
+Output: Footprint Comparison Report
+Type  : FootprintComparison
+From  : PCB Document [SmartBMS_16S.PcbDoc]
+   Generated File[SmartBMS_16S.html]
+
+
+Files Generated   : 1
+Documents Printed : 0
+
+Finished Output Generation At 0:06:10 On 2026/12/30

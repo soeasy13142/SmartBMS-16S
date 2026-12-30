@@ -1,0 +1,2572 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 { 
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body { 
+			font-family : segoe ui;
+		}
+
+		td, th {  
+			padding: 0.5em;
+			text-align : left;
+		}
+		th { 
+			background-color : #EEEEEE;
+		
+		}
+		th.column1, td.column1 { 
+			width : 50%; 
+		}
+
+        th.column2, td.column2 {
+            width : 25%;
+        }
+
+		table { 
+			width : 100%; 
+            font-size: 0.9em;
+		}
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 5em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error { 
+			color : red;
+			font-weight : bold;
+		}	
+		tr.onmouseout_odd { 
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+			
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);		
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {	
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}	
+	</script><title>Footprint Comparison Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD26\Templates\AD_logo.png
+		"><a href="dxpprocess://Client:SetupPreferences?Server=PCB|PageName=Reports" class="customize"><acronym title="dxpprocess://Client:SetupPreferences?Server=PCB|PageName=Reports">customize</acronym></a><h1>Footprint Comparison Report</h1>
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">2026/12/30</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">0:06:10</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:00</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///hardware\SmartBMS_16S\pcb\SmartBMS_16S.PcbDoc" class="file"><acronym title="hardware\SmartBMS_16S\pcb\SmartBMS_16S.PcbDoc">hardware\SmartBMS_16S\pcb\SmartBMS_16S.PcbDoc</acronym></a></td>
+</tr>
+</table><a name="IDX4BCH4X1DZZFGNUUOH0GOIIEUDIYGYRHEV5JMLDJGIL50GDBLM5K"><h2>Contents</h2></a><p class="contents_level1"><a href="#IDX4BCH4X1DZZFGNUUOH0GOIIEUDIYGYRHEV5JMLDJGIL50GDBLM5K">Contents</a></p>
+<p class="contents_level1"><a href="#IDNOEPDNKGDOJKEWGZIWW250W0MILUMXFKAUHIDSL4KH1QCRKB3UKD">Components Status Summary</a></p>
+<p class="contents_level2"><a href="#IDEXRCDCR3XPMUPRYZP2CYUG4GHJW0KQDTOQ0FXKKOO2MMQCHPRMAH">Matched Components List<br></a></p><br><a name="IDNOEPDNKGDOJKEWGZIWW250W0MILUMXFKAUHIDSL4KH1QCRKB3UKD"><h2>Components Status Summary</h2></a><h2>Matched Components List</h2><a name="IDEXRCDCR3XPMUPRYZP2CYUG4GHJW0KQDTOQ0FXKKOO2MMQCHPRMAH"><table>
+<tr>
+<th class="column1">Designator</th>
+<th class="column2">Footprint</th>
+<th class="column3">Footprint reference</th>
+<th class="column4">Footprint to reference Library</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C101</td>
+<td style="Width:20%" class="column2">C_1210</td>
+<td style="Width:20%" class="column3">C_1210</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C102</td>
+<td style="Width:20%" class="column2">C_1210</td>
+<td style="Width:20%" class="column3">C_1210</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C103</td>
+<td style="Width:20%" class="column2">C_0805</td>
+<td style="Width:20%" class="column3">C_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C104</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C105</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C106</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C107</td>
+<td style="Width:20%" class="column2">C_1206</td>
+<td style="Width:20%" class="column3">C_1206</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C108</td>
+<td style="Width:20%" class="column2">C_1206</td>
+<td style="Width:20%" class="column3">C_1206</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C109</td>
+<td style="Width:20%" class="column2">C_0805</td>
+<td style="Width:20%" class="column3">C_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C110</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C111</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C112</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C113</td>
+<td style="Width:20%" class="column2">C_0805</td>
+<td style="Width:20%" class="column3">C_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C114</td>
+<td style="Width:20%" class="column2">C_0805</td>
+<td style="Width:20%" class="column3">C_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C115</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C116</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C117</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C118</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C119</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C120</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C121</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C122</td>
+<td style="Width:20%" class="column2">C_0805</td>
+<td style="Width:20%" class="column3">C_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C123</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C124</td>
+<td style="Width:20%" class="column2">C_0805</td>
+<td style="Width:20%" class="column3">C_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C125</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C126</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C127</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C128</td>
+<td style="Width:20%" class="column2">C_0805</td>
+<td style="Width:20%" class="column3">C_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C129</td>
+<td style="Width:20%" class="column2">C_0805</td>
+<td style="Width:20%" class="column3">C_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C201</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C202</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C203</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C204</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C205</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C206</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C207</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C208</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C209</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C210</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C211</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C212</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C213</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C214</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C215</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C216</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C301</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C302</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C303</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C304</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C305</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C306</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C307</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C308</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C309</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C310</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C311</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C312</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C313</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C314</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C315</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C316</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C317</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C318</td>
+<td style="Width:20%" class="column2">C_1206</td>
+<td style="Width:20%" class="column3">C_1206</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C319</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C320</td>
+<td style="Width:20%" class="column2">C_1206</td>
+<td style="Width:20%" class="column3">C_1206</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C321</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C322</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C323</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C324</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C325</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C326</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C327</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C328</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C329</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C330</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C331</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C332</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C333</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C334</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C335</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C336</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C401</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C402</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C403</td>
+<td style="Width:20%" class="column2">C_0805</td>
+<td style="Width:20%" class="column3">C_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C404</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C405</td>
+<td style="Width:20%" class="column2">C_0805</td>
+<td style="Width:20%" class="column3">C_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C406</td>
+<td style="Width:20%" class="column2">C_1210</td>
+<td style="Width:20%" class="column3">C_1210</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C407</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C408</td>
+<td style="Width:20%" class="column2">C_1206</td>
+<td style="Width:20%" class="column3">C_1206</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C421</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C422</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C423</td>
+<td style="Width:20%" class="column2">C_0805</td>
+<td style="Width:20%" class="column3">C_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C424</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C425</td>
+<td style="Width:20%" class="column2">C_0805</td>
+<td style="Width:20%" class="column3">C_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C426</td>
+<td style="Width:20%" class="column2">C_1210</td>
+<td style="Width:20%" class="column3">C_1210</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C427</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C428</td>
+<td style="Width:20%" class="column2">C_1206</td>
+<td style="Width:20%" class="column3">C_1206</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C441</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C442</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C443</td>
+<td style="Width:20%" class="column2">C_0805</td>
+<td style="Width:20%" class="column3">C_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C444</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C445</td>
+<td style="Width:20%" class="column2">C_0805</td>
+<td style="Width:20%" class="column3">C_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C446</td>
+<td style="Width:20%" class="column2">C_1210</td>
+<td style="Width:20%" class="column3">C_1210</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C447</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C448</td>
+<td style="Width:20%" class="column2">C_1206</td>
+<td style="Width:20%" class="column3">C_1206</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C461</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C462</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C463</td>
+<td style="Width:20%" class="column2">C_0805</td>
+<td style="Width:20%" class="column3">C_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C464</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C465</td>
+<td style="Width:20%" class="column2">C_0805</td>
+<td style="Width:20%" class="column3">C_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C466</td>
+<td style="Width:20%" class="column2">C_1210</td>
+<td style="Width:20%" class="column3">C_1210</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C467</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C468</td>
+<td style="Width:20%" class="column2">C_1206</td>
+<td style="Width:20%" class="column3">C_1206</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C501</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C502</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C503</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C504</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C505</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C506</td>
+<td style="Width:20%" class="column2">C_1808</td>
+<td style="Width:20%" class="column3">C_1808</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C507</td>
+<td style="Width:20%" class="column2">C_0805</td>
+<td style="Width:20%" class="column3">C_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C508</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C509</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C510</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C511</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C512</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C513</td>
+<td style="Width:20%" class="column2">C_0805</td>
+<td style="Width:20%" class="column3">C_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C514</td>
+<td style="Width:20%" class="column2">C_0805</td>
+<td style="Width:20%" class="column3">C_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C601</td>
+<td style="Width:20%" class="column2">C_0805</td>
+<td style="Width:20%" class="column3">C_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C602</td>
+<td style="Width:20%" class="column2">C_0805</td>
+<td style="Width:20%" class="column3">C_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C603</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C604</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C605</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C606</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C607</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C608</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C609</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C610</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C611</td>
+<td style="Width:20%" class="column2">C_0603</td>
+<td style="Width:20%" class="column3">C_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C612</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C613</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">C614</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">C615</td>
+<td style="Width:20%" class="column2">C_0402</td>
+<td style="Width:20%" class="column3">C_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">D101</td>
+<td style="Width:20%" class="column2">DO-214AB_SMC</td>
+<td style="Width:20%" class="column3">DO-214AB_SMC</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">D102</td>
+<td style="Width:20%" class="column2">DO-214AC_SMA</td>
+<td style="Width:20%" class="column3">DO-214AC_SMA</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">D103</td>
+<td style="Width:20%" class="column2">LED_0603</td>
+<td style="Width:20%" class="column3">LED_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">D201</td>
+<td style="Width:20%" class="column2">LED_0603</td>
+<td style="Width:20%" class="column3">LED_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">D202</td>
+<td style="Width:20%" class="column2">LED_0603</td>
+<td style="Width:20%" class="column3">LED_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">D203</td>
+<td style="Width:20%" class="column2">LED_0603</td>
+<td style="Width:20%" class="column3">LED_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">D204</td>
+<td style="Width:20%" class="column2">LED_0603</td>
+<td style="Width:20%" class="column3">LED_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">D301</td>
+<td style="Width:20%" class="column2">SOT-23-3</td>
+<td style="Width:20%" class="column3">SOT-23-3</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">D302</td>
+<td style="Width:20%" class="column2">SOT-23-3</td>
+<td style="Width:20%" class="column3">SOT-23-3</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">D401</td>
+<td style="Width:20%" class="column2">SOD-123</td>
+<td style="Width:20%" class="column3">SOD-123</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">D402</td>
+<td style="Width:20%" class="column2">SOT-23-3</td>
+<td style="Width:20%" class="column3">SOT-23-3</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">D421</td>
+<td style="Width:20%" class="column2">SOD-123</td>
+<td style="Width:20%" class="column3">SOD-123</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">D422</td>
+<td style="Width:20%" class="column2">SOT-23-3</td>
+<td style="Width:20%" class="column3">SOT-23-3</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">D441</td>
+<td style="Width:20%" class="column2">SOD-123</td>
+<td style="Width:20%" class="column3">SOD-123</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">D442</td>
+<td style="Width:20%" class="column2">SOT-23-3</td>
+<td style="Width:20%" class="column3">SOT-23-3</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">D461</td>
+<td style="Width:20%" class="column2">SOD-123</td>
+<td style="Width:20%" class="column3">SOD-123</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">D462</td>
+<td style="Width:20%" class="column2">SOT-23-3</td>
+<td style="Width:20%" class="column3">SOT-23-3</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">D501</td>
+<td style="Width:20%" class="column2">SOT-23-3</td>
+<td style="Width:20%" class="column3">SOT-23-3</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">D503</td>
+<td style="Width:20%" class="column2">SOD-123</td>
+<td style="Width:20%" class="column3">SOD-123</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">D504</td>
+<td style="Width:20%" class="column2">SOD-123</td>
+<td style="Width:20%" class="column3">SOD-123</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">D505</td>
+<td style="Width:20%" class="column2">DO-214AB_SMC</td>
+<td style="Width:20%" class="column3">DO-214AB_SMC</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">D506</td>
+<td style="Width:20%" class="column2">SOD-123</td>
+<td style="Width:20%" class="column3">SOD-123</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">D507</td>
+<td style="Width:20%" class="column2">DO-214AA_SMB</td>
+<td style="Width:20%" class="column3">DO-214AA_SMB</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">D508</td>
+<td style="Width:20%" class="column2">SOT-23-3</td>
+<td style="Width:20%" class="column3">SOT-23-3</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">D509</td>
+<td style="Width:20%" class="column2">SOT-23-3</td>
+<td style="Width:20%" class="column3">SOT-23-3</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">D510</td>
+<td style="Width:20%" class="column2">SOT-23-3</td>
+<td style="Width:20%" class="column3">SOT-23-3</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">D601</td>
+<td style="Width:20%" class="column2">LED_0603</td>
+<td style="Width:20%" class="column3">LED_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">D602</td>
+<td style="Width:20%" class="column2">SOT-23-3</td>
+<td style="Width:20%" class="column3">SOT-23-3</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">D603</td>
+<td style="Width:20%" class="column2">SOT-23-3</td>
+<td style="Width:20%" class="column3">SOT-23-3</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">D604</td>
+<td style="Width:20%" class="column2">SOT-23-6</td>
+<td style="Width:20%" class="column3">SOT-23-6</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">F101</td>
+<td style="Width:20%" class="column2">FUSE_1206</td>
+<td style="Width:20%" class="column3">FUSE_1206</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">F501</td>
+<td style="Width:20%" class="column2">FUSE_1812</td>
+<td style="Width:20%" class="column3">FUSE_1812</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">FB201</td>
+<td style="Width:20%" class="column2">L_0603</td>
+<td style="Width:20%" class="column3">L_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">FB601</td>
+<td style="Width:20%" class="column2">L_0603</td>
+<td style="Width:20%" class="column3">L_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">H501</td>
+<td style="Width:20%" class="column2">MH_M3_PTH_PAD</td>
+<td style="Width:20%" class="column3">MH_M3_PTH_PAD</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">H502</td>
+<td style="Width:20%" class="column2">MH_M3_PTH_PAD</td>
+<td style="Width:20%" class="column3">MH_M3_PTH_PAD</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">H503</td>
+<td style="Width:20%" class="column2">MH_M3_PTH_PAD</td>
+<td style="Width:20%" class="column3">MH_M3_PTH_PAD</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">H504</td>
+<td style="Width:20%" class="column2">MH_M3_PTH_PAD</td>
+<td style="Width:20%" class="column3">MH_M3_PTH_PAD</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">J201</td>
+<td style="Width:20%" class="column2">HDR_2x5_1.27mm</td>
+<td style="Width:20%" class="column3">HDR_2x5_1.27mm</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">J301</td>
+<td style="Width:20%" class="column2">XH2.54_17P</td>
+<td style="Width:20%" class="column3">XH2.54_17P</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">J302</td>
+<td style="Width:20%" class="column2">PH2.0_6P</td>
+<td style="Width:20%" class="column3">PH2.0_6P</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">J303</td>
+<td style="Width:20%" class="column2">PH2.0_10P</td>
+<td style="Width:20%" class="column3">PH2.0_10P</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">J304</td>
+<td style="Width:20%" class="column2">XH2.54_2P</td>
+<td style="Width:20%" class="column3">XH2.54_2P</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">J501</td>
+<td style="Width:20%" class="column2">LUG_M5_SMD_THT</td>
+<td style="Width:20%" class="column3">LUG_M5_SMD_THT</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">J502</td>
+<td style="Width:20%" class="column2">LUG_M5_SMD_THT</td>
+<td style="Width:20%" class="column3">LUG_M5_SMD_THT</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">J503</td>
+<td style="Width:20%" class="column2">LUG_M5_SMD_THT</td>
+<td style="Width:20%" class="column3">LUG_M5_SMD_THT</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">J504</td>
+<td style="Width:20%" class="column2">LUG_M5_SMD_THT</td>
+<td style="Width:20%" class="column3">LUG_M5_SMD_THT</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">J505</td>
+<td style="Width:20%" class="column2">KF2EDGK_3.81_2P</td>
+<td style="Width:20%" class="column3">KF2EDGK_3.81_2P</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">J506</td>
+<td style="Width:20%" class="column2">KF2EDGK_3.81_6P</td>
+<td style="Width:20%" class="column3">KF2EDGK_3.81_6P</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">J507</td>
+<td style="Width:20%" class="column2">XH2.54_4P</td>
+<td style="Width:20%" class="column3">XH2.54_4P</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">J601</td>
+<td style="Width:20%" class="column2">KF2EDGK_3.81_3P</td>
+<td style="Width:20%" class="column3">KF2EDGK_3.81_3P</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">J602</td>
+<td style="Width:20%" class="column2">KF2EDGK_3.81_3P</td>
+<td style="Width:20%" class="column3">KF2EDGK_3.81_3P</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">J603</td>
+<td style="Width:20%" class="column2">KF2EDGK_3.81_3P</td>
+<td style="Width:20%" class="column3">KF2EDGK_3.81_3P</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">J604</td>
+<td style="Width:20%" class="column2">USB-C-16P_HRO</td>
+<td style="Width:20%" class="column3">USB-C-16P_HRO</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">J605</td>
+<td style="Width:20%" class="column2">XH2.54_2P</td>
+<td style="Width:20%" class="column3">XH2.54_2P</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">L101</td>
+<td style="Width:20%" class="column2">IND_12x12</td>
+<td style="Width:20%" class="column3">IND_12x12</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">L102</td>
+<td style="Width:20%" class="column2">IND_0630</td>
+<td style="Width:20%" class="column3">IND_0630</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">L103</td>
+<td style="Width:20%" class="column2">IND_0630</td>
+<td style="Width:20%" class="column3">IND_0630</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">L601</td>
+<td style="Width:20%" class="column2">CMC_4532</td>
+<td style="Width:20%" class="column3">CMC_4532</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">L602</td>
+<td style="Width:20%" class="column2">CMC_4532</td>
+<td style="Width:20%" class="column3">CMC_4532</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">Q301</td>
+<td style="Width:20%" class="column2">SOT-23-3</td>
+<td style="Width:20%" class="column3">SOT-23-3</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">Q401</td>
+<td style="Width:20%" class="column2">TDSON-8_5x6</td>
+<td style="Width:20%" class="column3">TDSON-8_5x6</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">Q402</td>
+<td style="Width:20%" class="column2">TO-252_DPAK</td>
+<td style="Width:20%" class="column3">TO-252_DPAK</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">Q421</td>
+<td style="Width:20%" class="column2">TDSON-8_5x6</td>
+<td style="Width:20%" class="column3">TDSON-8_5x6</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">Q422</td>
+<td style="Width:20%" class="column2">TO-252_DPAK</td>
+<td style="Width:20%" class="column3">TO-252_DPAK</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">Q441</td>
+<td style="Width:20%" class="column2">TDSON-8_5x6</td>
+<td style="Width:20%" class="column3">TDSON-8_5x6</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">Q442</td>
+<td style="Width:20%" class="column2">TO-252_DPAK</td>
+<td style="Width:20%" class="column3">TO-252_DPAK</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">Q461</td>
+<td style="Width:20%" class="column2">TDSON-8_5x6</td>
+<td style="Width:20%" class="column3">TDSON-8_5x6</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">Q462</td>
+<td style="Width:20%" class="column2">TO-252_DPAK</td>
+<td style="Width:20%" class="column3">TO-252_DPAK</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">Q501</td>
+<td style="Width:20%" class="column2">TDSON-8_5x6</td>
+<td style="Width:20%" class="column3">TDSON-8_5x6</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">Q502</td>
+<td style="Width:20%" class="column2">TDSON-8_5x6</td>
+<td style="Width:20%" class="column3">TDSON-8_5x6</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">Q503</td>
+<td style="Width:20%" class="column2">TDSON-8_5x6</td>
+<td style="Width:20%" class="column3">TDSON-8_5x6</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">Q504</td>
+<td style="Width:20%" class="column2">TDSON-8_5x6</td>
+<td style="Width:20%" class="column3">TDSON-8_5x6</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">Q505</td>
+<td style="Width:20%" class="column2">TDSON-8_5x6</td>
+<td style="Width:20%" class="column3">TDSON-8_5x6</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">Q506</td>
+<td style="Width:20%" class="column2">TDSON-8_5x6</td>
+<td style="Width:20%" class="column3">TDSON-8_5x6</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">Q507</td>
+<td style="Width:20%" class="column2">SOT-223</td>
+<td style="Width:20%" class="column3">SOT-223</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R101</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R102</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R103</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R104</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R105</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R106</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R107</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R108</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R109</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R110</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R111</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R112</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R113</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R114</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R115</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R116</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R117</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R118</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R119</td>
+<td style="Width:20%" class="column2">R_0805</td>
+<td style="Width:20%" class="column3">R_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R201</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R202</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R203</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R204</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R205</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R206</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R207</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R208</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R209</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R210</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R211</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R212</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R213</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R214</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R215</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R216</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R217</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R218</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R219</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R220</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R301</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R302</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R303</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R304</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R305</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R306</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R307</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R308</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R309</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R310</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R311</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R312</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R313</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R314</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R315</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R316</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R317</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R318</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R319</td>
+<td style="Width:20%" class="column2">R_0805</td>
+<td style="Width:20%" class="column3">R_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R320</td>
+<td style="Width:20%" class="column2">CSS4J-4026_4T</td>
+<td style="Width:20%" class="column3">CSS4J-4026_4T</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R321</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R322</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R323</td>
+<td style="Width:20%" class="column2">R_0805</td>
+<td style="Width:20%" class="column3">R_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R324</td>
+<td style="Width:20%" class="column2">R_0805</td>
+<td style="Width:20%" class="column3">R_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R325</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R326</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R327</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R328</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R329</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R330</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R331</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R332</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R333</td>
+<td style="Width:20%" class="column2">R_0805</td>
+<td style="Width:20%" class="column3">R_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R334</td>
+<td style="Width:20%" class="column2">R_0805</td>
+<td style="Width:20%" class="column3">R_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R401</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R402</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R403</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R404</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R405</td>
+<td style="Width:20%" class="column2">R_1206</td>
+<td style="Width:20%" class="column3">R_1206</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R406</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R407</td>
+<td style="Width:20%" class="column2">R_0805</td>
+<td style="Width:20%" class="column3">R_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R421</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R422</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R423</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R424</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R425</td>
+<td style="Width:20%" class="column2">R_1206</td>
+<td style="Width:20%" class="column3">R_1206</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R426</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R427</td>
+<td style="Width:20%" class="column2">R_0805</td>
+<td style="Width:20%" class="column3">R_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R441</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R442</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R443</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R444</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R445</td>
+<td style="Width:20%" class="column2">R_1206</td>
+<td style="Width:20%" class="column3">R_1206</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R446</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R447</td>
+<td style="Width:20%" class="column2">R_0805</td>
+<td style="Width:20%" class="column3">R_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R461</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R462</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R463</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R464</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R465</td>
+<td style="Width:20%" class="column2">R_1206</td>
+<td style="Width:20%" class="column3">R_1206</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R466</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R467</td>
+<td style="Width:20%" class="column2">R_0805</td>
+<td style="Width:20%" class="column3">R_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R501</td>
+<td style="Width:20%" class="column2">R_1206</td>
+<td style="Width:20%" class="column3">R_1206</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R502</td>
+<td style="Width:20%" class="column2">R_1206</td>
+<td style="Width:20%" class="column3">R_1206</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R503</td>
+<td style="Width:20%" class="column2">R_0805</td>
+<td style="Width:20%" class="column3">R_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R504</td>
+<td style="Width:20%" class="column2">R_0805</td>
+<td style="Width:20%" class="column3">R_0805</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R506</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R507</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R508</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R510</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R511</td>
+<td style="Width:20%" class="column2">R_1206</td>
+<td style="Width:20%" class="column3">R_1206</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R512</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R513</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R514</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R515</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R516</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R517</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R518</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R519</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R520</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R521</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R522</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R523</td>
+<td style="Width:20%" class="column2">R_2512</td>
+<td style="Width:20%" class="column3">R_2512</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R524</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R525</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R526</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R527</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R528</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R529</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R530</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R531</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R532</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R533</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R535</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R536</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R601</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R602</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R603</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R604</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R605</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R606</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R607</td>
+<td style="Width:20%" class="column2">R_0402</td>
+<td style="Width:20%" class="column3">R_0402</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R608</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">R609</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">R610</td>
+<td style="Width:20%" class="column2">R_0603</td>
+<td style="Width:20%" class="column3">R_0603</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">SW201</td>
+<td style="Width:20%" class="column2">SW_SMD_3x4</td>
+<td style="Width:20%" class="column3">SW_SMD_3x4</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">T401</td>
+<td style="Width:20%" class="column2">XFMR_NA5743_8P</td>
+<td style="Width:20%" class="column3">XFMR_NA5743_8P</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">T421</td>
+<td style="Width:20%" class="column2">XFMR_NA5743_8P</td>
+<td style="Width:20%" class="column3">XFMR_NA5743_8P</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">T441</td>
+<td style="Width:20%" class="column2">XFMR_NA5743_8P</td>
+<td style="Width:20%" class="column3">XFMR_NA5743_8P</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">T461</td>
+<td style="Width:20%" class="column2">XFMR_NA5743_8P</td>
+<td style="Width:20%" class="column3">XFMR_NA5743_8P</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">T601</td>
+<td style="Width:20%" class="column2">SMD-12_HM2102NL</td>
+<td style="Width:20%" class="column3">SMD-12_HM2102NL</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">U101</td>
+<td style="Width:20%" class="column2">SO-8-EP_DDA</td>
+<td style="Width:20%" class="column3">SO-8-EP_DDA</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">U102</td>
+<td style="Width:20%" class="column2">SOT-23-6_DDC</td>
+<td style="Width:20%" class="column3">SOT-23-6_DDC</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">U103</td>
+<td style="Width:20%" class="column2">SOT-23-5_DBV</td>
+<td style="Width:20%" class="column3">SOT-23-5_DBV</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">U104</td>
+<td style="Width:20%" class="column2">SOT-23-5_DBV</td>
+<td style="Width:20%" class="column3">SOT-23-5_DBV</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">U105</td>
+<td style="Width:20%" class="column2">SOIC-8_D</td>
+<td style="Width:20%" class="column3">SOIC-8_D</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">U106</td>
+<td style="Width:20%" class="column2">VSON-10-EP_DRC</td>
+<td style="Width:20%" class="column3">VSON-10-EP_DRC</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">U201</td>
+<td style="Width:20%" class="column2">LQFP-100_14x14_P0.5</td>
+<td style="Width:20%" class="column3">LQFP-100_14x14_P0.5</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">U202</td>
+<td style="Width:20%" class="column2">SOIC-8_208mil</td>
+<td style="Width:20%" class="column3">SOIC-8_208mil</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">U301</td>
+<td style="Width:20%" class="column2">TQFP-48_7x7_P0.5</td>
+<td style="Width:20%" class="column3">TQFP-48_7x7_P0.5</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">U302</td>
+<td style="Width:20%" class="column2">SOIC-8_D</td>
+<td style="Width:20%" class="column3">SOIC-8_D</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">U401</td>
+<td style="Width:20%" class="column2">SOIC-16W_DW_HV8.1</td>
+<td style="Width:20%" class="column3">SOIC-16W_DW_HV8.1</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">U421</td>
+<td style="Width:20%" class="column2">SOIC-16W_DW_HV8.1</td>
+<td style="Width:20%" class="column3">SOIC-16W_DW_HV8.1</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">U441</td>
+<td style="Width:20%" class="column2">SOIC-16W_DW_HV8.1</td>
+<td style="Width:20%" class="column3">SOIC-16W_DW_HV8.1</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">U461</td>
+<td style="Width:20%" class="column2">SOIC-16W_DW_HV8.1</td>
+<td style="Width:20%" class="column3">SOIC-16W_DW_HV8.1</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">U501</td>
+<td style="Width:20%" class="column2">MSOP-8_RM8</td>
+<td style="Width:20%" class="column3">MSOP-8_RM8</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">U502</td>
+<td style="Width:20%" class="column2">SOIC-8_D</td>
+<td style="Width:20%" class="column3">SOIC-8_D</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">U503</td>
+<td style="Width:20%" class="column2">HTSSOP-14_PWP</td>
+<td style="Width:20%" class="column3">HTSSOP-14_PWP</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">U504</td>
+<td style="Width:20%" class="column2">HTSSOP-14_PWP</td>
+<td style="Width:20%" class="column3">HTSSOP-14_PWP</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">U505</td>
+<td style="Width:20%" class="column2">HTSSOP-14_PWP</td>
+<td style="Width:20%" class="column3">HTSSOP-14_PWP</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">U601</td>
+<td style="Width:20%" class="column2">SIP7_H0505S_1WR3</td>
+<td style="Width:20%" class="column3">SIP7_H0505S_1WR3</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">U602</td>
+<td style="Width:20%" class="column2">SOIC-8W_DWV</td>
+<td style="Width:20%" class="column3">SOIC-8W_DWV</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">U603</td>
+<td style="Width:20%" class="column2">SOIC-8W_DWV</td>
+<td style="Width:20%" class="column3">SOIC-8W_DWV</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">U604</td>
+<td style="Width:20%" class="column2">SOIC-16W_DW</td>
+<td style="Width:20%" class="column3">SOIC-16W_DW</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">U605</td>
+<td style="Width:20%" class="column2">MSOP-16_P0.5</td>
+<td style="Width:20%" class="column3">MSOP-16_P0.5</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1">Y201</td>
+<td style="Width:20%" class="column2">XTAL_3225_4P</td>
+<td style="Width:20%" class="column3">XTAL_3225_4P</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1">Y202</td>
+<td style="Width:20%" class="column2">XTAL_3215_2P</td>
+<td style="Width:20%" class="column3">XTAL_3215_2P</td>
+<td style="Width:60%" class="column4">hardware\libs\SmartBMS_16S.PcbLib</td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>
