@@ -1,3 +1,4 @@
-# Generated Altium HTML reports should not skew GitHub repository language stats
-release/**/Reports/** linguist-generated=true
-*.html linguist-generated=true
+# Exclude generated Altium HTML reports from GitHub language stats
+*.html linguist-vendored=true
+*.htm linguist-vendored=true
+release/*/*/*/*.html linguist-generated=true
